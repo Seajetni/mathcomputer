@@ -15,7 +15,12 @@ import { Choice } from "./Choice";
 export const Experience = () => {
   return (
     <>
-      
+      <div className=" z-10 md:justify-center fixed bottom-4 left-4 right-4 flex gap-3 flex-wrap justify-stretch  rounded-3xl">
+       <div className="backdrop-blur-lg   bg-white/30 w-1/3 h-full  text-center   py-2 rounded-3xl">
+       <p>ยังไม่เสร็จนะจารย์ ขก ทำต่อละ</p>
+       <p>ใช้ scroll mouse ซูมไปวิธีเล่น</p></div>
+
+      </div>
       <Canvas
         camera={{
           position: [0, 0, 0.0000000001],
