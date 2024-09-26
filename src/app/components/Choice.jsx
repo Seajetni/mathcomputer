@@ -1,12 +1,14 @@
-import React, { useState } from "react";
-import { Answer } from "./Answer";
+import React, { useEffect } from "react";
+
+
 
 export const Choice = ({ handleForward, handleRewind }) => {
+
   return (
     <div className="backdrop-blur-lg bg-green/10 w-1/3 h-12">
       <ul className="flex justify-around h-full items-center">
         <li>
-          <button onClick={handleRewind}>
+          <button onClick={handleRewind} aria-label="Rewind">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               fill="none"
@@ -24,8 +26,7 @@ export const Choice = ({ handleForward, handleRewind }) => {
           </button>
         </li>
         <li>
-          <button onClick={handleForward}>
-            {" "}
+          <button onClick={handleForward} aria-label="Forward">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               fill="none"
@@ -42,7 +43,10 @@ export const Choice = ({ handleForward, handleRewind }) => {
             </svg>
           </button>
         </li>
+       
       </ul>
     </div>
   );
 };
+
+

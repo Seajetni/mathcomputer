@@ -1,13 +1,13 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Choice } from "./Choice";
-
+import useSound from "use-sound";
 
 export const Answer = () => {
-   const data = [
-        {
-          id: 1,
-          title: "ทฤษฎีจำนวนเบื้องต้น",
-          description: `
+  const data = [
+    {
+      id: 1,
+      title: "ทฤษฎีจำนวนเบื้องต้น",
+      description: `
           ความรู้เบื้องต้น : ทฤษฎีจำนวน (Number Theory)
     
     เป็นวิชําที่ศึกษําเกี่ยวกับจำนวนเต็ม และสมบัติต่าง ๆ ของจำนวนเต็ม
@@ -17,7 +17,7 @@ export const Answer = () => {
     ในรายวิชานี้ จะเน้นการศึกษาเรื่องการหารลงตัว ขั้นตอนวิธีหาร
     
     ตัวหํารร่วมมาก ตัวคูณร่วมน้อย จำนวนเฉพาะ เศษเหลือการหาร`,
-          massage: `
+      massage: `
     ขั้นตอนวิธีหาร (Division Algorithm)
     การคำนวณหารเป็นส่วนสำคัญในการเขียนโปรแกรมหลายประเภท เช่น การหารเศษเหลือ ซึ่งใช้ในโปรแกรมเพื่อแก้ปัญหาทางคณิตศาสตร์หรือตรวจสอบเงื่อนไข
     ตัวหารร่วมมาก (Greatest Common Divisor - GCD)
@@ -29,11 +29,11 @@ export const Answer = () => {
     เศษเหลือการหาร (Modular Arithmetic)
     การคำนวณเศษเหลือเป็นหัวใจสำคัญในการเขียนโปรแกรมเกี่ยวกับการเข้ารหัส (เช่น RSA และ Diffie-Hellman) การจัดการกับตัวเลขขนาดใหญ่ การประมวลผลแบบซ้ำซ้อน และการทำงานกับโครงสร้างข้อมูลที่ใช้ในการเก็บค่าเป็นวงจร (circular data structures)
     `,
-        },
-        {
-          id: 2,
-          title: "ลำดับ อนุกรม เเละ ความสัมพันธ์เวียดเกิด",
-          description: `
+    },
+    {
+      id: 2,
+      title: "ลำดับ อนุกรม เเละ ความสัมพันธ์เวียนเกิด",
+      description: `
             ความรู้เบื้องต้น : ลำดับ อนุกรม เเละ ความสัมพันธ์เวียดเกิด
       
       ลำดับ (Sequence):
@@ -49,7 +49,7 @@ export const Answer = () => {
     
     ​
     `,
-          massage: `
+      massage: `
       1. ลำดับ (Sequence) ในคอมพิวเตอร์:
     ลำดับหมายถึงการจัดเรียงของข้อมูลหรือการกระทำอย่างเป็นระเบียบและต่อเนื่อง คอมพิวเตอร์ใช้ลำดับในการประมวลผลข้อมูลในลักษณะที่จัดเรียงเป็นขั้นตอน ตัวอย่างที่เห็นได้ชัดในคอมพิวเตอร์คือ:
     อาเรย์ (Array): ข้อมูลที่ถูกจัดเรียงในลำดับแน่นอน สามารถเข้าถึงข้อมูลตามตำแหน่งของมันในลำดับ เช่น การใช้ลำดับของตัวเลขหรืออักขระ
@@ -64,17 +64,17 @@ export const Answer = () => {
     การค้นหาข้อมูลในต้นไม้ (Tree Traversal): อัลกอริธึมที่ใช้ความสัมพันธ์เวียนเกิดในการเดินทางผ่านข้อมูลในโครงสร้างข้อมูลแบบต้นไม้ (Tree) เช่น การค้นหาใน Binary Tree
     อัลกอริธึมการจัดเรียงแบบเวียนเกิด (Recursive Sorting Algorithms): เช่น QuickSort และ MergeSort ใช้การเรียกตัวเองซ้ำๆ ในการแบ่งข้อมูลย่อยออกมาและจัดเรียงใหม่
       `,
-        },
-        {
-          id: 3,
-          title: "ตรรกศาสตร์เบื้องต้น",
-          description: `
+    },
+    {
+      id: 3,
+      title: "ตรรกศาสตร์เบื้องต้น",
+      description: `
               ความรู้เบื้องต้น :ตรรกศาสตร์เบื้องต้น (Propositional Logic) เป็นพื้นฐานสำคัญในคอมพิวเตอร์ โดยใช้ใน:
     การออกแบบวงจรดิจิทัล: ใช้เกตตรรกะ (AND, OR, NOT) เพื่อสร้างวงจรที่ประมวลผลข้อมูลแบบไบนารี
     การเขียนโปรแกรม: ใช้ในเงื่อนไข (if, while) เพื่อควบคุมการทำงานของโปรแกรมตามเงื่อนไขต่าง ๆ
     การพิสูจน์และตรวจสอบข้อผิดพลาด: ใช้ในการตรวจสอบความถูกต้องของอัลกอริธึมหรือโปรแกรม ตัวอย่างโปรแกรมการใช้ตรรกศาสตร์เบื้องต้นใน Python: 
       `,
-          massage: ` <div class="text-3xl py-5 flex justify-end ">
+      massage: ` <div class="text-3xl py-5 flex justify-end ">
     
             <pre>
             # ฟังก์ชันในการตรวจสอบความจริงของประพจน์
@@ -112,14 +112,14 @@ export const Answer = () => {
             </pre>
     
         </div>`,
-        },
-        {
-            id: 4,
-            title: "เซต ความสัมพันธ์และฟังก์ชัน",
-            description: `
+    },
+    {
+      id: 4,
+      title: "เซต ความสัมพันธ์และฟังก์ชัน",
+      description: `
                   เซต ความสัมพันธ์ และฟังก์ชัน เป็นแนวคิดพื้นฐานในคณิตศาสตร์ที่มีความสำคัญมากในศาสตร์คอมพิวเตอร์ โดยเฉพาะในการออกแบบอัลกอริธึมและโครงสร้างข้อมูล มีการใช้งานหลายด้าน เช่น:
           `,
-            massage: ` <pre>
+      massage: ` <pre>
       เซต (Sets)
       การเก็บข้อมูล: เซตสามารถใช้ในการเก็บข้อมูลที่ไม่ซ้ำกัน เช่น การเก็บรายการชื่อผู้ใช้ที่ลงทะเบียนในระบบ
       การดำเนินการ: การใช้เซตช่วยให้สามารถดำเนินการต่างๆ เช่น การหาผลรวม, การหาค่าต่ำสุด หรือค่ามากสุดได้อย่างมีประสิทธิภาพ <br/>
@@ -135,14 +135,14 @@ export const Answer = () => {
           
            
             `,
-          },
-        {
-          id: 5,
-          title: "การนับและความน่าจะเป็น",
-          description: `
+    },
+    {
+      id: 5,
+      title: "การนับและความน่าจะเป็น",
+      description: `
                 การนับและความน่าจะเป็นมีบทบาทสำคัญในหลายด้านของการคอมพิวเตอร์และการพัฒนาอัลกอริธึม โดยสามารถอธิบายได้ดังนี้:
         `,
-          massage: ` <pre>
+      massage: ` <pre>
     1.การวิเคราะห์ข้อมูล: การนับและความน่าจะเป็นถูกใช้ในวิธีการวิเคราะห์ข้อมูล เช่น การคำนวณความน่าจะเป็นในการเกิดเหตุการณ์ต่าง ๆ
     เพื่อช่วยในการตัดสินใจหรือคาดการณ์ผลลัพธ์ในข้อมูลขนาดใหญ่<br/>
     2.การเรียนรู้ของเครื่อง (Machine Learning): ในการพัฒนาโมเดลการเรียนรู้ของเครื่อง เรามักจะใช้สถิติและความน่าจะเป็นเพื่อสร้างและฝึกโมเดล 
@@ -159,14 +159,14 @@ export const Answer = () => {
         
          
           `,
-        },
-        {
-          id: 6,
-          title: "Matrix (เมทริกซ์)",
-          description: `
+    },
+    {
+      id: 6,
+      title: "Matrix (เมทริกซ์)",
+      description: `
                 Matrix (เมทริกซ์) ถูกใช้ในคอมพิวเตอร์ในหลายๆ ด้าน ซึ่งรวมถึง:
         `,
-          massage: ` <pre>
+      massage: ` <pre>
     1.การคำนวณเชิงเส้น (Linear Algebra): เมทริกซ์เป็นส่วนสำคัญในการคำนวณเชิงเส้น เช่น การแก้ระบบสมการเชิงเส้น
     การค้นหาเวกเตอร์ที่เป็นไปตามเงื่อนไขต่างๆ <br/>
     2.การประมวลผลภาพ (Image Processing): ภาพถูกแทนด้วยเมทริกซ์ของพิกเซล ซึ่งทำให้สามารถใช้เมทริกซ์ในการปรับแต่งภาพ
@@ -182,14 +182,14 @@ export const Answer = () => {
         
          
           `,
-        },
-        {
-          id: 7,
-          title: "ระบบเลขฐาน",
-          description: `
+    },
+    {
+      id: 7,
+      title: "ระบบเลขฐาน",
+      description: `
                 ระบบเลขฐานถูกนำไปใช้ในคอมพิวเตอร์ในหลายๆ ด้าน ดังนี้:
         `,
-          massage: ` <pre>
+      massage: ` <pre>
     เลขฐานสอง (Binary):
     คอมพิวเตอร์ใช้เลขฐานสองในการจัดเก็บและประมวลผลข้อมูล เนื่องจากอุปกรณ์อิเล็กทรอนิกส์สามารถแสดงสถานะได้เพียงสองสถานะ
     (เปิด/ปิด หรือ 1/0) ข้อมูลทุกประเภท เช่น ตัวอักษร, รูปภาพ, และเสียง จะถูกแปลงเป็นข้อมูลในรูปแบบของเลขฐานสองเพื่อให้
@@ -209,14 +209,14 @@ export const Answer = () => {
         
          
           `,
-        },
-        {
-          id: 8,
-          title: "พีชคณิตบูลีน (Boolean Algebra)",
-          description: `
+    },
+    {
+      id: 8,
+      title: "พีชคณิตบูลีน (Boolean Algebra)",
+      description: `
                 พีชคณิตบูลีน (Boolean Algebra) มีความสำคัญอย่างยิ่งในด้านคอมพิวเตอร์และเทคโนโลยีสารสนเทศ โดยมีการใช้งานในหลายด้าน ดังนี้:
         `,
-          massage: ` <pre>
+      massage: ` <pre>
     การออกแบบวงจรดิจิทัล (Digital Circuit Design):
     พีชคณิตบูลีนใช้ในการสร้างและวิเคราะห์วงจรดิจิทัล เช่น วงจร logic gates (AND, OR, NOT, NAND, NOR) ซึ่งเป็นพื้นฐานของ
     การทำงานของคอมพิวเตอร์ <br/>
@@ -234,14 +234,14 @@ export const Answer = () => {
         
          
           `,
-        },
-        {
-          id: 9,
-          title: "ทฤษฎีกราฟ (Graph Theory) และต้นไม้ (Tree)  ",
-          description: `
+    },
+    {
+      id: 9,
+      title: "ทฤษฎีกราฟ (Graph Theory) และต้นไม้ (Tree)  ",
+      description: `
                 ทฤษฎีกราฟ (Graph Theory) และต้นไม้ (Tree) มีการใช้งานอย่างกว้างขวางในคอมพิวเตอร์และเทคโนโลยีสารสนเทศ โดยเฉพาะในการจัดการข้อมูลและการประมวลผลที่ซับซ้อน ดังนี้:
         `,
-          massage: ` <pre>
+      massage: ` <pre>
     การแสดงข้อมูล (Data Representation):
     ใช้กราฟในการแทนข้อมูลที่มีความสัมพันธ์กัน เช่น โครงสร้างของเครือข่าย (Network), โครงสร้างของฐานข้อมูล , 
     หรือกราฟของการเชื่อมโยงในเว็บไซต์ <br/>
@@ -256,21 +256,75 @@ export const Answer = () => {
         
          
           `,
-        },
-       
-      ];
-    
-      const [startIndex, setStartIndex] = useState(0);
-    
-      const handleForward = () => {
-        setStartIndex((prevIndex) => Math.min(prevIndex + 1, data.length - 1));
-      };
-    
-      const handleRewind = () => {
-        setStartIndex((prevIndex) => Math.max(prevIndex - 1, 0));
-      };
- 
- 
+    },
+  ];
+
+  const [startIndex, setStartIndex] = useState(0);
+
+  const handleForward = () => {
+    setStartIndex((prevIndex) => Math.min(prevIndex + 1, data.length - 1));
+  };
+
+  const handleRewind = () => {
+    setStartIndex((prevIndex) => Math.max(prevIndex - 1, 0));
+  };
+
+  const sounds = [
+    `/sound/1.mp3`,
+    `/sound/2.mp3`,
+    `/sound/3.mp3`,
+    `/sound/4.mp3`,
+    `/sound/5.mp3`,
+    `/sound/6.mp3`,
+    `/sound/7.mp3`,
+    `/sound/8.mp3`,
+    `/sound/9.mp3`
+  ];
+  
+  const [play1] = useSound(sounds[0]);
+  const [play2] = useSound(sounds[1]);
+  const [play3] = useSound(sounds[2]);
+  const [play4] = useSound(sounds[3]);
+  const [play5] = useSound(sounds[4]);
+  const [play6] = useSound(sounds[5]);
+  const [play7] = useSound(sounds[6]);
+  const [play8] = useSound(sounds[7]);
+  const [play9] = useSound(sounds[8]);
+
+  useEffect(() => {
+    switch (startIndex) {
+      case 0:
+        play1();
+        break;
+      case 1:
+        play2();
+        break;
+      case 2:
+        play3();
+        break;
+      case 3:
+        play4();
+        break;
+      case 4:
+        play5();
+        break;
+      case 5:
+        play6();
+        break;
+      case 6:
+        play7();
+        break;
+      case 7:
+        play8();
+        break;
+      case 8:
+        play9();
+        break;
+      default:
+        break;
+    }
+  }, [startIndex, play1, play2, play3, play4, play5, play6, play7, play8, play9]);
+
   return (
     <main className=" w-screen h-screen  backdrop-blur-lg bg-white/30 px-10 py-10">
       <div>
@@ -289,7 +343,7 @@ export const Answer = () => {
             ></div>
           </div>
         ))}
-      </div> 
+      </div>
       <div className=" z-10 md:justify-center fixed bottom-4 left-4 right-4 flex gap-3 flex-wrap justify-stretch">
         <Choice handleForward={handleForward} handleRewind={handleRewind} />
       </div>
