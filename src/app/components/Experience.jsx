@@ -36,7 +36,7 @@ export const Experience = () => {
         <Html position={[0.3, 0.4, -3]} transform distanceFactor={0.45}>
           <Answer />
         </Html>
-        <mesh position={[-1, -1.5, -3]} rotation-y={degToRad(20)} scale={1.2}>
+        <mesh position={[-1, -1.5, -3]} rotation-y={degToRad(45)} scale={1.2}>
           <Teacher />
         </mesh>
 
