@@ -16,7 +16,7 @@ export const Experience = () => {
     <>
       <div className=" z-10 md:justify-center fixed bottom-4 left-4 right-4 flex gap-3 flex-wrap justify-stretch  rounded-3xl">
        <div className="backdrop-blur-lg   bg-white/30 w-1/3 h-full  text-center   py-2 rounded-3xl">
-       <p>ใช้ scroll mouse ซูมไปวิธีเล่น เเละ ใช้ mouse หันซ้ายขวามองงง เพื่อนผมม</p>
+       <p>วิธีเล่น ใช้ scroll mouse ซูมไป เเละ ใช้ mouse หันซ้ายขวามองงง เพื่อนผมม</p>
        <p>ถ้าตัวหนังสือไม่ตรงกระดาน Scale ของ Window ให้เป็น 100%</p>
        <p>เเนะนำเปิดใน 1980 x 1080 ดีสุด</p>
        <p>หน้าดำเป็นที่ server ช้านะอิอิ vercel ของฟรี😎</p>
@@ -36,14 +36,14 @@ export const Experience = () => {
           <Answer />
         </Html>
 
-        <mesh position={[-1, -1.5, -3]} rotation-y={degToRad(45)} scale={1.2}>
+        <mesh position={[2, -1.5, -2.5]} rotation-y={degToRad(-110)} scale={1.2}>
           <Teacher />
           
         </mesh>
         <mesh position={[-2,-1.4,-0.1]}  rotation-y={degToRad(180)} >
         <Html   position={[300,50,25]}>
           <div className=" w-48  text-center rounded-3xl backdrop-blur-lg   bg-white/30">
-          <p >นาย ราเมน หงทอง</p>
+          <p >นาย ราเมนทร์ หงษ์ทอง</p>
           <p>รหัส 6714631029</p>
           </div>
         </Html>
