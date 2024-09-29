@@ -16,7 +16,7 @@ export const Experience = () => {
     <>
       <div className=" z-10 md:justify-center fixed bottom-4 left-4 right-4 flex gap-3 flex-wrap justify-stretch  rounded-3xl">
        <div className="backdrop-blur-lg   bg-white/30 w-1/3 h-full  text-center   py-2 rounded-3xl">
-       <p>ใช้ scroll mouse ซูมไปวิธีเล่น</p>
+       <p>ใช้ scroll mouse ซูมไปวิธีเล่น เเละ ใช้ mouse หันซ้ายขวามองงง เพื่อนผมม</p>
        <p>ถ้าตัวหนังสือไม่ตรงกระดาน Scale ของ Window ให้เป็น 100%</p>
        <p>เเนะนำเปิดใน 1980 x 1080 ดีสุด</p>
        <p>หน้าดำเป็นที่ server ช้านะอิอิ vercel ของฟรี😎</p>
